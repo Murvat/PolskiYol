@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { getAccessToken } from '../dotnetApi.js';
 
 const events = [
-  'MessageCreated', 'FeedPostCreated', 'FeedPostDeleted', 'MaterialCreated',
+  'MessageCreated', 'MaterialCreated',
   'MaterialCoverUpdated', 'MaterialDeleted', 'TeacherAssignmentChanged',
 ];
 

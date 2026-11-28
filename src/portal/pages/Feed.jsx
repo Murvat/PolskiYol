@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowRight, Globe2, GraduationCap, MoreHorizontal, Pencil, Plus, Rss, Trash2 } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 import { Link } from 'react-router-dom';
@@ -88,7 +89,11 @@ function FeedSidebar({ students, tutor }) {
   );
 }
 
-export default function Feed({ data, tutor, open, setConfirm }) {
+export default function Feed({ data, tutor, open, setConfirm, refresh }) {
+  useEffect(() => {
+    if (!data.demo) void refresh().catch(() => {});
+  }, [data.demo, refresh]);
+
   return (
     <div className="feed-layout">
       <div className="min-w-0">
