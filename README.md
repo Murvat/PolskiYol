@@ -26,7 +26,7 @@ The production build compiles the React client and embeds its assets in the Clou
 - `src/store.js` uses Redux Toolkit and RTK Query to load sessions, run mutations, and refresh cached portal data.
 - `src/portal/pages/` contains the tutor and student views. Shared UI lives in `src/portal/`.
 - `server/` implements the same-origin JSON API and reads identity from the ChatGPT Sites gateway.
-- `.openai/hosting.json` identifies the existing Site and D1 binding. The applied SQL migration and its metadata live in `drizzle/`. Append future migrations without modifying applied ones.
+- When supplied by the Sites environment, `.openai/hosting.json` identifies the Site and D1 binding. The applied SQL migration and its metadata live in `drizzle/`. Append future migrations without modifying applied ones.
 
 ## Accounts and records
 
@@ -43,3 +43,10 @@ Apply the roster and live-room migrations with the matching Worker release. Back
 Configure Zoom Video SDK credentials `ZOOM_VIDEO_SDK_KEY` and `ZOOM_VIDEO_SDK_SECRET`, a Zoom Build API key `ZOOM_API_KEY` with session-status update scope, and `ZOOM_WEBHOOK_SECRET` as Worker secrets. Point Zoom's session started and ended subscriptions to `/api/lessons/live/events/zoom`. Configure the deployed Worker to invoke its scheduled handler every minute for automatic room closure and cleanup retries.
 
 Set `LIVE_LESSONS_ENABLED=true` on HTTPS staging. Run a one-to-one and a six-person lesson with mic, camera, audio-only entry, desktop screen sharing, mobile joining, and reconnect. Verify teacher end, cancellation, and timeout with the teacher browser closed. From fresh browsers, verify that previously issued teacher and student credentials fail to recreate or join the closed Zoom session. Keep the production flag off until those checks pass. Review Zoom usage and Worker cleanup retry logs during the pilot.
+
+## ASP.NET Core portal mode
+
+Set `VITE_POLSKIYOL_BACKEND=dotnet` at build time to use the ASP.NET Core API for real accounts. Demo links continue to use the fictional portal data. For Vite development, set `POLSKIYOL_API_TARGET` to the API origin, which defaults to `https://localhost:7140`. Run Vite over HTTPS or use a browser that accepts Secure cookies on localhost. For the hosted Worker, set its `POLSKIYOL_API_TARGET` binding to the deployed HTTPS API origin. The Worker and Vite both forward REST and hub requests through the app's origin.
+
+Users sign in with an ASP.NET Core account. An administrator can assign a registered student to a registered teacher from the account screen. Existing ChatGPT identities and D1 portal records require a separate migration if they need to appear in the ASP.NET Core portal. Teacher assignments and PDF uploads require the API's existing SQL Server and Azure Blob Storage setup. SignalR updates require an API deployment that exposes `/hubs/messages`.
+

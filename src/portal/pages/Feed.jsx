@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowRight, Globe2, GraduationCap, MoreHorizontal, Pencil, Plus, Rss, Trash2 } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 import { Link } from 'react-router-dom';
@@ -53,7 +54,7 @@ export function PostCard({ post, data, tutor, open, setConfirm, compact = false,
           <small>{fmtDate(post.created_at)} · Bütün tələbələr üçün</small>
         </div>
         <Badge tone={post.category === 'Elan' ? 'blue' : 'amber'}>{post.category}</Badge>
-        {tutor && !compact && <ActionsMenu label="Paylaşım seçimləri" actions={actions} />}
+        {tutor && !compact && <ActionsMenu label="Paylaşım seçimləri" actions={data.api ? actions.slice(1) : actions} />}
       </div>
       <h3>{post.title}</h3>
       <p>{post.body}</p>
@@ -88,7 +89,11 @@ function FeedSidebar({ students, tutor }) {
   );
 }
 
-export default function Feed({ data, tutor, open, setConfirm }) {
+export default function Feed({ data, tutor, open, setConfirm, refresh }) {
+  useEffect(() => {
+    if (!data.demo) void refresh().catch(() => {});
+  }, [data.demo, refresh]);
+
   return (
     <div className="feed-layout">
       <div className="min-w-0">

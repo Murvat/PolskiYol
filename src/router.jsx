@@ -4,6 +4,8 @@ import {
 } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import Account from './Account.jsx';
+import ApiAccount from './ApiAccount.jsx';
+import { useDotnetApi } from './dotnetApi.js';
 import PortalLayout from './portal/PortalLayout.jsx';
 import Home from './portal/pages/Home.jsx';
 import Students from './portal/pages/Students.jsx';
@@ -65,7 +67,9 @@ function SessionRoute() {
     return <Screen title="PolskiYol"><p role="status">Məlumatlar yüklənir…</p></Screen>;
   }
 
+  if (useDotnetApi && (route.account || !session.data)) return <ApiAccount user={session.user} />;
   if (route.account) return <AccountPage session={session} invite={invite} />;
+  if (route.live && useDotnetApi && session.data?.api) return <NotFound />;
   if (route.live) {
     if (!session.user) return <Screen title="Canlı dərs"><a className="btn primary" href={session.signIn} target="_top">Daxil ol</a></Screen>;
     if (session.data.demo) return <Screen title="Dərs hesabı aktiv deyil"><Link className="btn primary" to="/account">Hesabıma keç</Link></Screen>;

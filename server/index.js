@@ -2,6 +2,9 @@ import assets from 'polskiyol-client-assets';
 import { handleApi } from './api.js';
 import { liveHandlers } from './live/index.js';
 
+import { isDotnetRoute, proxyDotnet } from './dotnetProxy.js';
+
+
 const pages = new Set(['/', '/home', '/students', '/lessons', '/materials', '/feed', '/messages', '/payments', '/account']);
 const livePage = /^\/lessons\/[a-z0-9_-]{1,100}\/live$/i;
 
@@ -24,6 +27,13 @@ export default {
 
   async fetch(request, env, context) {
     const { pathname } = new URL(request.url);
+    if (env.POLSKIYOL_API_TARGET && isDotnetRoute(pathname)) {
+      try {
+        return await proxyDotnet(request, env.POLSKIYOL_API_TARGET);
+      } catch {
+        return Response.json({ error: 'API ilə əlaqə qurmaq mümkün olmadı.' }, { status: 502 });
+      }
+    }
     if (pathname.startsWith('/api/')) {
       return await liveHandlers.fetch(request, env, context) ?? await handleApi(request, env, context) ?? Response.json({ error: 'Sorğu tapılmadı.' }, { status: 404 });
     }
