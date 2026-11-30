@@ -106,7 +106,9 @@ const asUtc = (value) => value && !/(?:Z|[+-]\d\d:\d\d)$/i.test(value) ? value +
 const id = (value) => String(value);
 const accountLink = '/account';
 
-async function readList(path, maxPages = Infinity) {
+const warsawDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' });
+
+async function readList(path) {
   const rows = [];
   let after;
   do {
@@ -115,8 +117,7 @@ async function readList(path, maxPages = Infinity) {
     const result = await authenticated(path + '?' + query);
     rows.push(...result.data);
     after = result.next;
-    maxPages--;
-  } while (after && maxPages > 0);
+  } while (after);
   return rows;
 }
 
@@ -127,7 +128,7 @@ export async function loadApiSession({ account }) {
   if (!tutor && !user.roles.includes('Student')) return { user, signIn: accountLink, signOut: accountLink };
 
   const now = new Date();
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(now);
+  const today = warsawDate.format(now);
   const year = today.slice(0, 4);
   const [profiles, lessons, payments, materials, posts, conversations] = await Promise.all([
     authenticated(tutor ? '/api/students' : '/api/students/me').then(({ data }) => tutor ? data : [data]),
@@ -139,7 +140,7 @@ export async function loadApiSession({ account }) {
   ]);
   const student = tutor ? null : profiles[0];
   const teacher = student?.teacherId == null ? null : (await authenticated('/api/teachers/' + student.teacherId)).data;
-  const threads = await Promise.all(conversations.map(async (conversation) => {
+  const threads = (await Promise.all(conversations.map(async (conversation) => {
     try {
       const messages = await readList('/api/conversations/' + conversation.id + '/messages');
       return { conversation, messages };
@@ -147,7 +148,7 @@ export async function loadApiSession({ account }) {
       if (error.status === 404) return null;
       throw error;
     }
-  }));
+  }))).filter(Boolean);
   const unassigned = student && student.teacherId == null;
 
   return {
@@ -161,7 +162,7 @@ export async function loadApiSession({ account }) {
         id: id(profile.id), name: nameOf(profile), phone: profile.phoneNumber, user_id: true,
         level: '—', goal: '', progress: 0, email: '',
       })),
-      conversations: threads.filter(Boolean).map(({ conversation }) => ({
+      conversations: threads.map(({ conversation }) => ({
         id: conversation.id, studentId: id(conversation.studentId),
       })),
       lessons: lessons.map(item => ({
@@ -179,7 +180,7 @@ export async function loadApiSession({ account }) {
         id: id(item.id), title: item.fileName, body: item.description || '',
         category: 'PDF', level: '—', apiFile: true, hasCover: item.hasCover,
       })),
-      messages: threads.filter(Boolean).flatMap(({ conversation, messages }) => messages.map(message => ({
+      messages: threads.flatMap(({ conversation, messages }) => messages.map(message => ({
         id: id(message.id), student_id: id(conversation.studentId), body: message.content,
         sender_role: message.senderType === 1 || String(message.senderType).toLowerCase() === 'teacher' ? 'tutor' : 'student',
         created_at: asUtc(message.sentAt), read_at: true,
