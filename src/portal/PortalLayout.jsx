@@ -165,7 +165,7 @@ export default function PortalLayout({ session, refresh }) {
             {data.demo && (
               <div className="demo-notice">
                 <span><Eye size={15} /><strong>Nümunə məkanı</strong><span> — məlumatlar yalnız tanışlıq üçündür.</span></span>
-                {user ? <Link to="/account">Hesabıma keç</Link> : <a href={signIn} target="_top">Daxil ol</a>}
+                <Link to="/account">Hesab parametrləri</Link>
               </div>
             )}
             <div className="page-heading">
