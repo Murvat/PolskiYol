@@ -503,7 +503,7 @@ function ConfirmAction({ confirm, busy, setConfirm, quick }) {
   );
 }
 
-export default function PortalDialogs({ data, tutor, signedIn, signIn, modal, setModal, formError, setFormError, busy, formSubmit, selectedDay, open, invite, confirm, setConfirm, quick, student }) {
+export default function PortalDialogs({ data, tutor, modal, setModal, formError, setFormError, busy, formSubmit, selectedDay, open, invite, confirm, setConfirm, quick, student }) {
   const focus = useDialogFocus();
   const kind = modal?.kind;
   const { title, description } = dialogHeading(modal);
