@@ -78,16 +78,16 @@ try {
     return response.json();
   }
   const next = await session("?return_to=%2Flessons%2Flesson-123%2Flive");
-  assert.equal(next.signIn, "/account");
+  assert.equal(Object.hasOwn(next, "signIn"), false);
   const unsafeNext = await session("?return_to=%2F%2Fexample.test");
-  assert.equal(unsafeNext.signIn, "/account");
+  assert.equal(Object.hasOwn(unsafeNext, "signIn"), false);
   const demo = await session("?demo=student");
   assert.equal(demo.data.role, "student");
   assert.equal(demo.data.demo, true);
   assert.equal(demo.user, null);
   const account = await session("?account=1&invite=sample-invitation");
   assert.equal(account.data, null);
-  assert.equal(account.signIn, "/account?invite=sample-invitation");
+  assert.equal(Object.hasOwn(account, "signIn"), false);
   await request(
     "owner",
     { action: "activate", code: "incorrect-owner-token", name: "Test tutor" },
