@@ -1,4 +1,4 @@
-export function getChatGPTUser(request) {
+export function getGatewayUser(request) {
   const { headers } = request;
   const userId = headers.get('oai-authenticated-user-id');
   const email = headers.get('oai-authenticated-user-email');
