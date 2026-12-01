@@ -160,12 +160,8 @@ export default function Account({ user, signIn, signOut, invite, mutate }) {
             <AccountEnrollment key={invite} user={user} signOut={signOut} invite={invite} mutate={mutate} />
           ) : (
             <>
-              <a className="btn primary full auth-button" href={signIn} target="_top">
-                <ShieldCheck size={19} aria-hidden="true" /> ChatGPT ilə daxil ol
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
               <p className="fineprint">
-                Hesabına təhlükəsiz daxil ol, sonra müəlliminin dəvət kodunu istifadə et.
+                Daxil olmaq və hesab yaratmaq üçün tətbiqin API əsaslı hesab rejimini aktivləşdirin.
               </p>
             </>
           )}
