@@ -1,4 +1,4 @@
-import { getChatGPTUser } from '../auth.js';
+import { getGatewayUser } from '../auth.js';
 import { actorFor, database, lessonForActor } from '../data.js';
 import zoom from './providers/zoom.js';
 
@@ -146,7 +146,7 @@ export function createLiveHandlers(registry = providers) {
         if (request.method !== (action ? 'POST' : 'GET')) return error(405, 'Sorğu metoduna icazə verilmir.');
         if (action && request.headers.get('Origin') !== origin) return error(403, 'Sorğuya icazə verilmir.');
 
-        const user = getChatGPTUser(request);
+        const user = getGatewayUser(request);
         if (!user) return error(401, 'Daxil olun.');
         const db = database(env);
         const actor = await actorFor(db, user);
