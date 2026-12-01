@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { accountLinks, getChatGPTUser } from './auth.js';
+import { accountLinks, getGatewayUser } from './auth.js';
 import { actorFor, database, hash, portalData, token } from './data.js';
 import { demoData } from './demo.js';
 import { liveFeatureEnabled, liveHandlers } from './live/index.js';
@@ -81,7 +81,7 @@ function json(data, status = 200, headers = {}) {
 }
 
 function requireUser(request, message) {
-  const user = getChatGPTUser(request);
+  const user = getGatewayUser(request);
   if (!user) throw new AppError(message, 401);
   return user;
 }
@@ -97,7 +97,7 @@ async function update(db, sql, ...values) {
 }
 
 async function session(request, env, params) {
-  const identity = getChatGPTUser(request);
+  const identity = getGatewayUser(request);
   const user = identity ? { displayName: identity.displayName, email: identity.email } : null;
   const demo = params.get('demo');
   let data = null;
