@@ -41,7 +41,7 @@ function AccountPage({ session, invite }) {
     }
   }
 
-  return <Account user={session.user} signIn={session.signIn} signOut={session.signOut} invite={invite} mutate={mutate} />;
+  return <Account user={session.user} signOut={session.signOut} invite={invite} mutate={mutate} />;
 }
 
 function SessionRoute() {
@@ -71,7 +71,7 @@ function SessionRoute() {
   if (route.account) return <AccountPage session={session} invite={invite} />;
   if (route.live && useDotnetApi && session.data?.api) return <NotFound />;
   if (route.live) {
-    if (!session.user) return <Screen title="Canlı dərs"><a className="btn primary" href={session.signIn} target="_top">Daxil ol</a></Screen>;
+    if (!session.user) return <Screen title="Canlı dərs"><a className="btn primary" href="/account">Daxil ol</a></Screen>;
     if (session.data.demo) return <Screen title="Dərs hesabı aktiv deyil"><Link className="btn primary" to="/account">Hesabıma keç</Link></Screen>;
     return <Outlet />;
   }
