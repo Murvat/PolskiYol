@@ -20,7 +20,6 @@ export function accountLinks(invite) {
   const account = new URL('/account', 'https://app.local');
   if (invite) account.searchParams.set('invite', invite);
   return {
-    signIn: account.pathname + account.search,
     signOut: '/',
   };
 }
