@@ -332,7 +332,7 @@ function Invitation({ code }) {
         <input className={inputClass} readOnly value={link.href} onFocus={event => event.target.select()} />
       </Field>
       <button type="button" className="btn primary" onClick={copy}><Copy size={17} /> Keçidi kopyala</button>
-      <p className={hintClass}>Tələbə keçidi açıb ChatGPT hesabı ilə daxil olduqdan sonra “Dərslərimə qoşul” düyməsinə basmalıdır.</p>
+      <p className={hintClass}>Tələbə dəvət keçidini açıb hesabına daxil olduqdan sonra “Dərslərimə qoşul” düyməsinə basa bilər.</p>
     </div>
   );
 }
@@ -525,9 +525,9 @@ export default function PortalDialogs({ data, tutor, signedIn, signIn, modal, se
             {kind === 'auth' && (
               <div className="flex flex-col gap-3.5">
                 <div className="mx-auto my-4 rounded-[18px] bg-[#f1f7ea] p-6 text-[#6d9b4e]"><ShieldCheck size={36} /></div>
-                <a className="btn primary full" href={signedIn ? '/account' : signIn} target="_top">
-                  {signedIn ? 'Hesabıma keç' : (signIn === '/account' ? 'Daxil ol' : 'ChatGPT ilə daxil ol')} <ArrowRight size={18} />
-                </a>
+                <Link className="btn primary full" to="/account">
+                  Hesab parametrləri <ArrowRight size={18} />
+                </Link>
                 <button className="btn secondary full" onClick={close}>Nümunəyə baxmağa davam et</button>
               </div>
             )}
