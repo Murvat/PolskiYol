@@ -144,7 +144,7 @@ function AccountEnrollment({ user, signOut, invite, mutate }) {
   );
 }
 
-export default function Account({ user, signIn, signOut, invite, mutate }) {
+export default function Account({ user, signOut, invite, mutate }) {
   return (
     <main className="account-page">
       <AccountStory />
