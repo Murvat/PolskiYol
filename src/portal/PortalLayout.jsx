@@ -14,7 +14,7 @@ import { useApiRealtime } from './useApiRealtime.js';
 import { logoutAccount } from '../dotnetApi.js';
 
 export default function PortalLayout({ session, refresh }) {
-  const { data, signIn, signOut, user } = session;
+  const { data, signOut, user } = session;
   const tutor = data.role === 'tutor';
   const section = useMatches().at(-1).handle.section;
   const page = sections[section];
@@ -200,7 +200,7 @@ export default function PortalLayout({ session, refresh }) {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-      <PortalDialogs {...pageProps} signedIn={Boolean(user)} signIn={signIn} modal={modal} setModal={setModal}
+      <PortalDialogs {...pageProps} modal={modal} setModal={setModal}
         confirm={confirm} formError={formError} setFormError={setFormError} formSubmit={formSubmit} />
     </div>
   );
