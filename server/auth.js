@@ -1,6 +1,3 @@
-const signInPath = '/signin-with-chatgpt';
-const signOutPath = '/signout-with-chatgpt';
-
 export function getChatGPTUser(request) {
   const { headers } = request;
   const userId = headers.get('oai-authenticated-user-id');
@@ -19,12 +16,11 @@ export function getChatGPTUser(request) {
   return { userId, displayName, email };
 }
 
-export function accountLinks(invite, livePath) {
-  const live = !invite && typeof livePath === 'string' && /^\/lessons\/[a-z0-9_-]{1,100}\/live$/i.test(livePath);
-  const returnTo = new URL(live ? livePath : '/account', 'https://app.local');
-  if (invite) returnTo.searchParams.set('invite', invite);
+export function accountLinks(invite) {
+  const account = new URL('/account', 'https://app.local');
+  if (invite) account.searchParams.set('invite', invite);
   return {
-    signIn: signInPath + '?return_to=' + encodeURIComponent(returnTo.pathname + returnTo.search),
-    signOut: signOutPath + '?return_to=' + encodeURIComponent('/'),
+    signIn: account.pathname + account.search,
+    signOut: '/',
   };
 }
