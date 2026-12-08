@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Check, Clock, ShieldCheck, Trash2, Wallet } from 'lucide-react';
 import { fmtDate, money } from '../format.js';
 import { Badge, Blank } from '../shared.jsx';
@@ -62,7 +63,7 @@ function PaymentRow({ payment, today, tutor, api, quick, setConfirm, student }) 
 
   return (
     <tr className="border-b transition-colors hover:bg-[#f7faf6] last:border-0">
-      {tutor && <td><strong>{student(payment.student_id)?.name}</strong></td>}
+      {tutor && <td><strong>{student(payment.student_id)?.name || payment.student_name}</strong></td>}
       <td>{payment.title}</td>
       <td>
         {fmtDate(payment.due_date)}
@@ -84,7 +85,12 @@ function PaymentRow({ payment, today, tutor, api, quick, setConfirm, student }) 
 }
 
 export default function Payments({ data, tutor, filter, setFilter, quick, setConfirm, student }) {
-  const payments = data.payments.filter(payment => filter === 'all' || payment.status === filter);
+  const [year, setYear] = useState('all');
+  const years = [...new Set(data.payments.map(payment => payment.due_date.slice(0, 4)))].sort().reverse();
+  const payments = data.payments.filter(payment =>
+    (filter === 'all' || payment.status === filter) &&
+    (!data.api || year === 'all' || payment.due_date.startsWith(year + '-')));
+
 
   return (
     <>
@@ -92,6 +98,10 @@ export default function Payments({ data, tutor, filter, setFilter, quick, setCon
       <section className="panel">
         <div className="panel-heading flex-wrap">
           <h2>Ödəniş tarixçəsi</h2>
+          {data.api && <label>İl <select value={year} onChange={event => setYear(event.target.value)}>
+            <option value="all">Bütün illər</option>
+            {years.map(value => <option key={value} value={value}>{value}</option>)}
+          </select></label>}
           <FilterButtons label="Ödəniş statusu" options={statusFilters} value={filter} onChange={setFilter} />
         </div>
         <div className="relative w-full overflow-x-auto">

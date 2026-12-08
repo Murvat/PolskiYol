@@ -16,10 +16,4 @@ export function getGatewayUser(request) {
   return { userId, displayName, email };
 }
 
-export function accountLinks(invite) {
-  const account = new URL('/account', 'https://app.local');
-  if (invite) account.searchParams.set('invite', invite);
-  return {
-    signOut: '/',
-  };
-}
+export const gatewaySignOutPath = '/signout-with-chatgpt';

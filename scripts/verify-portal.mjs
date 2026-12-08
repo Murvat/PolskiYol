@@ -87,6 +87,7 @@ try {
   assert.equal(demo.user, null);
   const account = await session("?account=1&invite=sample-invitation");
   assert.equal(account.data, null);
+  assert.equal(account.signOut, "/signout-with-chatgpt");
   assert.equal(Object.hasOwn(account, "signIn"), false);
   await request(
     "owner",

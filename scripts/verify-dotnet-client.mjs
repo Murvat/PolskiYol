@@ -19,7 +19,11 @@ globalThis.fetch = async (input, init) => {
         ? Response.json([{ id: 88, senderType: 0, content: 'Earlier' }])
         : Response.json([{ id: 90, senderType: 1, content: 'Latest' }], { headers: { 'X-Next-Before-Id': '90' } });
     case '/api/lessons':
+      assert.equal(query, 'all=true');
+      return Response.json([{ id: 20, topic: 'Future lesson', startsAt: '2035-02-01T10:00:00Z' }]);
     case '/api/payments':
+      assert.equal(query, 'all=true');
+      return Response.json([{ id: 21, studentId: 10, year: 2035, month: 2, dueDate: '2035-02-28' }]);
     case '/api/materials':
     case '/api/feed-posts':
       return Response.json([]);
@@ -32,6 +36,8 @@ await registerAccount('student', { email: 'student@example.test' });
 await loginAccount({ email: 'student@example.test', password: 'test' });
 const session = await loadApiSession({});
 assert.equal(session.data.tutorName, 'Teacher');
+assert.equal(session.data.lessons[0].starts_at, '2035-02-01T10:00:00Z');
+assert.equal(session.data.payments[0].due_date, '2035-02-28');
 assert.equal(session.data.messages.length, 2);
 assert.deepEqual(session.data.messages.map(message => message.sender_role), ['tutor', 'student']);
 assert.equal(calls.find(([path]) => path === '/api/auth/me')[1].headers.Authorization, 'Bearer test-token');

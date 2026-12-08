@@ -128,11 +128,10 @@ export async function loadApiSession({ account }) {
 
   const now = new Date();
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(now);
-  const year = today.slice(0, 4);
   const [profiles, lessons, payments, materials, posts, conversations] = await Promise.all([
     authenticated(tutor ? '/api/students' : '/api/students/me').then(({ data }) => tutor ? data : [data]),
-    authenticated('/api/lessons').then(({ data }) => data),
-    authenticated('/api/payments?year=' + year).then(({ data }) => data),
+    authenticated('/api/lessons?all=true').then(({ data }) => data),
+    authenticated('/api/payments?all=true').then(({ data }) => data),
     readList('/api/materials'),
     readList('/api/feed-posts'),
     authenticated('/api/conversations').then(({ data }) => data),
@@ -167,11 +166,11 @@ export async function loadApiSession({ account }) {
       lessons: lessons.map(item => ({
         id: id(item.id), title: item.topic, duration: item.durationMinutes,
         starts_at: asUtc(item.startsAt), status: 'scheduled',
-        student_id: student ? id(student.id) : null,
+        student_ids: tutor ? (item.studentIds || []).map(id) : [id(student.id)],
       })),
       payments: payments.map(item => ({
         id: id(item.id), title: String(item.month).padStart(2, '0') + '/' + item.year,
-        student_id: id(item.studentId), amount: Math.round(item.expectedAmount * 100),
+        student_id: id(item.studentId), student_name: item.studentName, amount: Math.round(item.expectedAmount * 100),
         due_date: item.dueDate, status: item.paidAt ? 'paid' : 'pending', paid_at: item.paidAt,
       })),
       posts: posts.map(item => ({ id: id(item.id), title: item.title, body: item.content, category: 'Elan', created_at: asUtc(item.createdAt) })),

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { accountLinks, getGatewayUser } from './auth.js';
+import { gatewaySignOutPath, getGatewayUser } from './auth.js';
 import { actorFor, database, hash, portalData, token } from './data.js';
 import { demoData } from './demo.js';
 import { liveFeatureEnabled, liveHandlers } from './live/index.js';
@@ -111,7 +111,7 @@ async function session(request, env, params) {
     data ??= demoData(demo === 'student' ? 'student' : 'tutor');
   }
 
-  return json({ data, user, ...accountLinks(params.get('invite'), params.get('return_to')) });
+  return json({ data, user, signOut: gatewaySignOutPath });
 }
 
 async function activate(db, env, user, values) {
